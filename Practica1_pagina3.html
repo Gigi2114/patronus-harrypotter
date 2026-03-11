@@ -1,0 +1,89 @@
+<! DOCTYPE HTML>
+<HTML lang=“es”>
+<HEAD> 
+<TITLE> Harry Potter </TITLE> 
+<META HTTP-EQUIV="Refresh" CONTENT="600">
+</HEAD>
+<BODY style="background-color: #87cefa">
+    <br>
+    <br> 
+    <a href="Practica1_pagina2.html"> Ir atrás </a>
+    <br>
+    <br>
+    
+    <div style="text-align: center;">
+        <video src="Recursos/videoplayback.mp4" id=vi width="60%" autoplay controls ></video>
+    </div>
+    
+    <br>
+    <br>
+    
+    <div style="text-align: center;">
+    <BUTTON onclick="pausa()" type="button">Pausa</BUTTON>
+    <BUTTON onclick="play()" type="button">Play</BUTTON>
+    <BUTTON onclick="velocida(0.5)" type="button">X 1/2</BUTTON>
+    <BUTTON onclick="velocida(2)" type="button">X 2</BUTTON>
+    <BUTTON onclick="velocida(4)" type="button">X 4</BUTTON>
+    <BUTTON onclick="pantallaCompleta()" type="button">Fullscreen</BUTTON>
+    </div>
+        
+        
+    <script> 
+    
+    var video=document.getElementById('vi');
+    
+    function play(){
+        document.getElementById('vi').play();
+    }
+    function pausa(){
+        document.getElementById('vi').pause();
+    }
+    function velocida(v){
+        document.getElementById('vi').playbackRate = v;
+    }
+    function pantallaCompleta(){
+            document.getElementById('vi').requestFullscreen();
+        }
+        
+    </script>
+    
+    <div style="text-align: center;">
+    <BUTTON onclick="soundOn()" type="button">Sound on</BUTTON>
+    <BUTTON onclick="soundOff()" type="button">Sound muted</BUTTON>
+    </div>
+    
+    <script>
+        
+        var video=document.getElementById('vi');
+        
+    function soundOn(){
+        document.getElementById('vi').muted = false; 
+        document.getElementById('vi').volume = 1;
+    }
+        
+    function soundOff(){
+        document.getElementById('vi').muted = true; 
+    }
+    </script>
+    <br>
+    <br>
+
+    <form action="" name="formulario" onsubmit="leernumeros(); return false">
+    <input type="text" size="4" value="1" name="numero1">
+    <input type="text" size="4" value="1" name="numero2">
+    <input type="submit" value="Contar personajes y patronus">
+    </form>  
+    
+    <script>
+function leernumeros()
+{
+ sumar(formulario.numero1.value, formulario.numero2.value);
+}
+function sumar(a,b)
+{var sum=Number(a)+Number(b);
+ alert(sum);
+}
+</script>
+    
+</BODY> 
+</HTML> 
